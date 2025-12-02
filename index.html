@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+ 
+ <link rel="stylesheet" href="css/all.css">
+<link rel="stylesheet" href="css/style.css">
+
+
+</head>
+<body>
+    <div class="quiz-container">
+        <!-- شاشة البداية -->
+        <div class="start-screen" id="startScreen">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <h1>Mini Quiz App</h1>
+                <p>اختبر معرفتك في البرمجة والتقنية</p>
+            </div>
+            
+            <div class="quiz-info">
+                <div class="info-card">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>5 أسئلة</h3>
+                    <p>أسئلة متنوعة في البرمجة</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>20 ثانية</h3>
+                    <p>وقت لكل سؤال</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3>تقييم فوري</h3>
+                    <p>احصل على نتيجتك فوراً</p>
+                </div>
+            </div>
+            
+            <button class="btn-start" id="startBtn">
+                ابدأ الاختبار
+                <i class="fas fa-play"></i>
+            </button>
+        </div>
+
+        <!-- شاشة الاختبار -->
+        <div class="quiz-screen" id="quizScreen" style="display: none;">
+            <div class="quiz-header">
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <div class="quiz-stats">
+                    <div class="stat">
+                        <span class="stat-label">السؤال</span>
+                        <span class="stat-value" id="currentQuestion">1/5</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">الوقت</span>
+                        <span class="stat-value timer" id="timer">20s</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">النقاط</span>
+                        <span class="stat-value" id="score">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h2 class="question" id="questionText">ما هي لغة HTML؟</h2>
+                
+                <div class="answers" id="answersContainer">
+                    <!-- الإجابات تضاف ديناميكياً -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button class="btn-submit" id="submitBtn" disabled>
+                    تأكيد الإجابة
+                    <i class="fas fa-check"></i>
+                </button>
+                
+                <div class="navigation">
+                    <button class="btn-nav" id="prevBtn">
+                        <i class="fas fa-arrow-right"></i>
+                        السابق
+                    </button>
+                    <button class="btn-nav" id="nextBtn">
+                        التالي
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة النتائج -->
+        <div class="result-screen" id="resultScreen" style="display: none;">
+            <div class="result-header">
+                <i class="fas fa-trophy trophy-icon"></i>
+                <h1>الاختبار انتهى!</h1>
+                <p class="result-subtitle">إليك نتيجتك</p>
+            </div>
+            
+            <div class="score-circle">
+                <div class="circle">
+                    <span class="score-value" id="finalScore">0%</span>
+                </div>
+                <p class="score-text">نسبة النجاح</p>
+            </div>
+            
+            <div class="result-details">
+                <div class="detail-item">
+                    <span class="detail-label">الإجابات الصحيحة:</span>
+                    <span class="detail-value" id="correctAnswers">0</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">الوقت المستغرق:</span>
+                    <span class="detail-value" id="timeTaken">0s</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">التقييم:</span>
+                    <span class="detail-value" id="rating">ممتاز</span>
+                </div>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn-restart" id="restartBtn">
+                    <i class="fas fa-redo"></i>
+                    إعادة الاختبار
+                </button>
+                <button class="btn-share" id="shareBtn">
+                    <i class="fas fa-share-alt"></i>
+                    مشاركة النتيجة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="js/scrip.js"></script>
+</body>
+</html>
